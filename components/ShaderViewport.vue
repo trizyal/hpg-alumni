@@ -328,7 +328,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="relative w-full h-full rounded-xl overflow-hidden border border-fuchsia-500/40 bg-[#07070D]/90"
+    class="relative w-full h-full overflow-hidden border border-fuchsia-500/40 bg-[#07070D]/90"
   >
     <div
       ref="container"
@@ -336,13 +336,13 @@ onUnmounted(() => {
     />
 
     <div
-      class="absolute top-2.5 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-black/80 border border-cyan-400/50 text-cyan-300 uppercase"
+      class="absolute top-2.5 left-3 font-mono text-[10px] px-2 py-0.5 bg-black/80 border border-cyan-400/50 text-cyan-300 uppercase"
     >
       {{ sceneType }}
     </div>
 
     <div
-      class="absolute top-2.5 right-3 flex gap-1 bg-black/80 p-1 rounded border border-fuchsia-500/40 font-mono text-[10px]"
+      class="absolute top-2.5 right-3 flex gap-1 bg-black/80 p-1 border border-fuchsia-500/40 font-mono text-[10px]"
     >
       <button
         v-for="p in ['perspective', 'orthographic']"
@@ -353,14 +353,14 @@ onUnmounted(() => {
             ? 'bg-fuchsia-500 text-white font-bold'
             : 'text-slate-400'
         "
-        class="px-1.5 py-0.5 rounded uppercase cursor-pointer"
+        class="px-1.5 py-0.5 uppercase cursor-pointer"
       >
         {{ p }}
       </button>
     </div>
 
     <div
-      class="absolute bottom-2.5 left-3 flex gap-1 bg-black/80 p-1 rounded border border-cyan-500/40 font-mono text-[10px]"
+      class="absolute bottom-2.5 left-3 flex gap-1 bg-black/80 p-1 border border-cyan-500/40 font-mono text-[10px]"
     >
       <button
         v-for="m in ['shaded', 'normals', 'wireframe']"
@@ -369,7 +369,7 @@ onUnmounted(() => {
         :class="
           mode === m ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-400'
         "
-        class="px-2 py-0.5 rounded uppercase cursor-pointer"
+        class="px-2 py-0.5 uppercase cursor-pointer"
       >
         {{ m }}
       </button>
