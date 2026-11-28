@@ -1,6 +1,9 @@
 <!-- SLIDE 4: RENDERING - RAYTRACING - FYP -->
 <div class="grid h-full grid-cols-12 items-center gap-6">
   <div
+    class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
+  />
+  <div
     v-motion
     :initial="{ scale: 0.55, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1, transition: { duration: 600 } }"

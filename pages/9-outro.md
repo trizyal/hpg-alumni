@@ -1,5 +1,8 @@
 <!-- SLIDE 9: CONTACT ME -->
 <div
+  class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
+/>
+<div
   v-motion
   :initial="{ scale: 0.45, opacity: 0 }"
   :enter="{ scale: 1, opacity: 1, transition: { duration: 700, type: 'spring' } }"

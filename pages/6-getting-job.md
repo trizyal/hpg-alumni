@@ -1,5 +1,8 @@
 <!-- SLIDE 6: GETTING A JOB FROM IT -->
 <div class="grid h-full grid-cols-12 items-center gap-6">
+  <div
+    class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
+  />
   <div class="col-span-7">
     <div
       style="view-transition-name: section-tag"

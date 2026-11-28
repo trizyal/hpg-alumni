@@ -1,5 +1,8 @@
 <!-- SLIDE 7: HOW FUN THE JOB IS -->
 <div
+  class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
+/>
+<div
   style="view-transition-name: section-tag"
   class="mb-1 font-mono text-xs text-fuchsia-400"
 >

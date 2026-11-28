@@ -1,6 +1,9 @@
 <!-- SLIDE 5: THE JOY OF MAKING A GAME -->
 <div class="grid h-full grid-cols-12 items-center gap-6">
   <div
+    class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
+  />
+  <div
     v-motion
     :initial="{ scale: 0.5, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1, transition: { duration: 700 } }"
