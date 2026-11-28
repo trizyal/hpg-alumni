@@ -188,15 +188,18 @@ const setupCornellBox = (obj) => {
   })
 }
 
+const baseUrl = import.meta.env.BASE_URL || "/"
+const assetPath = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
+
 const buildScene = () => {
   if (props.sceneType === "cornellbox") {
     const mtlLoader = new MTLLoader()
-    mtlLoader.setPath("/")
+    mtlLoader.setPath(assetPath)
     mtlLoader.load("cornell_box.mtl", (materials) => {
       materials.preload()
       const objLoader = new OBJLoader()
       objLoader.setMaterials(materials)
-      objLoader.setPath("/")
+      objLoader.setPath(assetPath)
       objLoader.load("cornell_box.obj", (obj) => {
         rootGroup.add(obj)
         setupCornellBox(obj)
