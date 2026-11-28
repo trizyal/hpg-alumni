@@ -1,385 +1,372 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { ref, onMounted, onUnmounted } from "vue"
+import * as THREE from "three"
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
+import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js"
+import { MTLLoader } from "three/examples/jsm/loaders/MTLLoader.js"
 
 const props = defineProps({
-  sceneType: { type: String, default: "hero" },
+  sceneType: { type: String, default: "cornellbox" },
   initialMode: { type: String, default: "shaded" },
-});
+})
 
-const container = ref(null);
-const mode = ref(props.initialMode);
-const camPreset = ref("default");
+const container = ref(null)
+const mode = ref(props.initialMode)
+const projection = ref("perspective")
 
-let renderer, scene, camera, controls, rootGroup, frameId, resizeObserver;
-const meshes = [];
-const wireMeshes = [];
-const animatedObjects = [];
+let renderer,
+  scene,
+  activeCamera,
+  perspCamera,
+  orthoCamera,
+  controls,
+  rootGroup,
+  frameId,
+  resizeObserver
+const meshes = []
+const wireMeshes = []
+const animated = []
 
-const targetCamPos = new THREE.Vector3(0.6, 0.4, 4.3);
-let isTransitioning = false;
+const camPos = [0, 0.05, 2.2]
+const orthoHalfHeight = 0.85
 
-const setCameraPreset = (preset) => {
-  camPreset.value = preset;
-  isTransitioning = true;
-  if (preset === "macro") {
-    targetCamPos.set(1.2, 0.6, 2.1);
-  } else if (preset === "wide") {
-    targetCamPos.set(-1.5, 2.2, 5.4);
-  } else {
-    targetCamPos.set(0.6, 0.4, 4.3);
+const getOrthoBounds = (aspect) => {
+  const halfH = orthoHalfHeight
+  const halfW = halfH * aspect
+  return { left: -halfW, right: halfW, top: halfH, bottom: -halfH }
+}
+
+const syncCamerasToSize = (w, h) => {
+  const aspect = w / h
+  if (perspCamera) {
+    perspCamera.aspect = aspect
+    perspCamera.updateProjectionMatrix()
   }
-};
+  if (orthoCamera) {
+    const { left, right, top, bottom } = getOrthoBounds(aspect)
+    orthoCamera.left = left
+    orthoCamera.right = right
+    orthoCamera.top = top
+    orthoCamera.bottom = bottom
+    orthoCamera.updateProjectionMatrix()
+  }
+}
 
-const setMode = (newMode) => {
-  mode.value = newMode;
+const setProjection = (nextProj) => {
+  projection.value = nextProj
+  const prevPos = activeCamera
+    ? activeCamera.position.clone()
+    : new THREE.Vector3(...camPos)
+  activeCamera = nextProj === "orthographic" ? orthoCamera : perspCamera
+  activeCamera.position.copy(prevPos)
+
+  if (controls) {
+    controls.object = activeCamera
+    controls.update()
+  }
+}
+
+const setMode = (nextMode) => {
+  mode.value = nextMode
   meshes.forEach((m) => {
-    m.visible = newMode !== "wireframe";
-    if (newMode === "normals") {
-      m.material = new THREE.MeshNormalMaterial();
-    } else if (m.userData.origMat) {
-      m.material = m.userData.origMat;
-    }
-  });
+    m.visible = nextMode !== "wireframe"
+    m.material =
+      nextMode === "normals"
+        ? new THREE.MeshNormalMaterial()
+        : m.userData.origMat
+  })
   wireMeshes.forEach((w) => {
-    w.visible = newMode === "wireframe" || w.userData.alwaysShow;
-  });
-};
+    w.visible = nextMode === "wireframe"
+  })
+}
 
-const registerMesh = (
-  geo,
-  mat,
-  parent,
-  pos = [0, 0, 0],
-  alwaysWire = false,
-  wireColor = 0xff2a85,
-) => {
-  const m = new THREE.Mesh(geo, mat);
-  m.position.set(...pos);
-  m.userData.origMat = mat;
-  parent.add(m);
-  meshes.push(m);
+const addPart = (geo, mat, pos = [0, 0, 0], wireColor = 0xff2a85) => {
+  const mesh = new THREE.Mesh(geo, mat)
+  mesh.position.set(...pos)
+  mesh.userData.origMat = mat
+  rootGroup.add(mesh)
+  meshes.push(mesh)
 
-  const wGeo = new THREE.WireframeGeometry(geo);
-  const wMat = new THREE.LineBasicMaterial({
-    color: wireColor,
-    transparent: true,
-    opacity: 0.65,
-  });
-  const w = new THREE.LineSegments(wGeo, wMat);
-  w.position.copy(m.position);
-  w.userData.alwaysShow = alwaysWire;
-  parent.add(w);
-  wireMeshes.push(w);
-  return { mesh: m, wire: w };
-};
+  const wire = new THREE.LineSegments(
+    new THREE.WireframeGeometry(geo),
+    new THREE.LineBasicMaterial({
+      color: wireColor,
+      transparent: true,
+      opacity: 0.5,
+    }),
+  )
+  wire.position.copy(mesh.position)
+  rootGroup.add(wire)
+  wireMeshes.push(wire)
 
-onMounted(() => {
-  const el = container.value;
-  const w = el.clientWidth || 400;
-  const h = el.clientHeight || 320;
+  return { mesh, wire }
+}
 
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 100);
-  camera.position.copy(targetCamPos);
+const convertToShadedMaterial = (srcMat) => {
+  const name = srcMat?.name || ""
+  const baseColor = srcMat?.color
+    ? srcMat.color.clone()
+    : new THREE.Color(0xcccccc)
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  el.appendChild(renderer.domElement);
+  baseColor.r = Math.min(baseColor.r, 1)
+  baseColor.g = Math.min(baseColor.g, 1)
+  baseColor.b = Math.min(baseColor.b, 1)
 
-  resizeObserver = new ResizeObserver(() => {
-    if (!el || !renderer || !camera) return;
-    const nw = el.clientWidth;
-    const nh = el.clientHeight;
-    if (nw > 0 && nh > 0) {
-      camera.aspect = nw / nh;
-      camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
+  if (name === "light") {
+    return new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: new THREE.Color(0xfff4d6),
+      emissiveIntensity: 1.5,
+      roughness: 0.4,
+      side: THREE.DoubleSide,
+    })
+  }
+
+  if (name === "sphere") {
+    return new THREE.MeshPhysicalMaterial({
+      color: 0xff4d6d,
+      roughness: 0.12,
+      metalness: 0.1,
+      ior: 1.06,
+      transmission: 0.45,
+      transparent: true,
+      opacity: 0.9,
+      side: THREE.DoubleSide,
+    })
+  }
+
+  if (name === "white") {
+    return new THREE.MeshStandardMaterial({
+      color: 0xd4d4d8,
+      roughness: 0.85,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    })
+  }
+
+  return new THREE.MeshStandardMaterial({
+    color: baseColor,
+    roughness: 0.75,
+    metalness: 0.05,
+    side: THREE.DoubleSide,
+  })
+}
+
+const setupCornellBox = (obj) => {
+  obj.traverse((child) => {
+    if (!child.isMesh) return
+
+    if (!child.geometry.attributes.normal) {
+      child.geometry.computeVertexNormals()
     }
-  });
-  resizeObserver.observe(el);
 
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.06;
-  controls.addEventListener("start", () => {
-    isTransitioning = false;
-  });
+    const mats = Array.isArray(child.material)
+      ? child.material
+      : [child.material]
+    const converted = mats.map((m) => convertToShadedMaterial(m))
+    const finalMat = converted.length === 1 ? converted[0] : converted
 
-  // Cyber-Holographic 3-Point Lighting (Electric Cyan + Neon Magenta + Violet)
-  const key = new THREE.DirectionalLight(0x00f0ff, 3.6);
-  key.position.set(4, 5, 5);
-  const rimMagenta = new THREE.DirectionalLight(0xff2a85, 3.2);
-  rimMagenta.position.set(-4, -2, 3);
-  const rimViolet = new THREE.PointLight(0x9d4edd, 4.0, 12);
-  rimViolet.position.set(0, 3, -3);
-  scene.add(key, rimMagenta, rimViolet, new THREE.AmbientLight(0x1e1b4b, 1.8));
+    child.material = finalMat
+    child.userData.origMat = finalMat
+    child.castShadow = true
+    child.receiveShadow = true
+    meshes.push(child)
 
-  rootGroup = new THREE.Group();
-  scene.add(rootGroup);
+    const wire = new THREE.LineSegments(
+      new THREE.WireframeGeometry(child.geometry),
+      new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.35,
+      }),
+    )
+    wire.position.copy(child.position)
+    wire.rotation.copy(child.rotation)
+    wire.scale.copy(child.scale)
+    rootGroup.add(wire)
+    wireMeshes.push(wire)
+  })
+}
 
-  // Holographic Iridescent PBR Materials
-  const holoCyanMat = new THREE.MeshPhysicalMaterial({
+const buildScene = () => {
+  if (props.sceneType === "cornellbox") {
+    const mtlLoader = new MTLLoader()
+    mtlLoader.setPath("/")
+    mtlLoader.load("cornell_box.mtl", (materials) => {
+      materials.preload()
+      const objLoader = new OBJLoader()
+      objLoader.setMaterials(materials)
+      objLoader.setPath("/")
+      objLoader.load("cornell_box.obj", (obj) => {
+        rootGroup.add(obj)
+        setupCornellBox(obj)
+        setMode(mode.value)
+      })
+    })
+    return
+  }
+
+  const cyan = new THREE.MeshStandardMaterial({
     color: 0x00f0ff,
-    metalness: 0.65,
-    roughness: 0.15,
-    iridescence: 1.0,
-    iridescenceIOR: 1.6,
-    clearcoat: 1.0,
-  });
-  const neonMagentaMat = new THREE.MeshPhysicalMaterial({
-    color: 0xff2a85,
-    metalness: 0.6,
-    roughness: 0.2,
-    iridescence: 0.85,
-    clearcoat: 0.8,
-  });
-  const cyberVioletMat = new THREE.MeshPhysicalMaterial({
-    color: 0x9d4edd,
-    metalness: 0.65,
-    roughness: 0.18,
-    iridescence: 1.0,
-  });
-  const mintMat = new THREE.MeshStandardMaterial({
-    color: 0x2ec4b6,
-    metalness: 0.5,
     roughness: 0.25,
-  });
+    metalness: 0.5,
+  })
+  const magenta = new THREE.MeshStandardMaterial({
+    color: 0xff2a85,
+    roughness: 0.3,
+    metalness: 0.5,
+  })
 
   if (props.sceneType === "pipeline") {
-    const stages = [
-      { pos: [-1.8, 0.4, 0], mat: holoCyanMat, wire: 0x00f0ff },
-      { pos: [-0.6, -0.2, 0.3], mat: neonMagentaMat, wire: 0xff2a85 },
-      { pos: [0.6, 0.3, -0.2], mat: cyberVioletMat, wire: 0x9d4edd },
-      { pos: [1.8, -0.3, 0.2], mat: mintMat, wire: 0x2ec4b6 },
-    ];
-    stages.forEach((s, idx) => {
-      const box = registerMesh(
-        new THREE.BoxGeometry(0.7, 1.1, 0.25),
-        s.mat,
-        rootGroup,
-        s.pos,
-        false,
-        s.wire,
-      );
-      animatedObjects.push({
-        obj: box.mesh,
-        wire: box.wire,
-        phase: idx * 1.4,
-        bob: true,
-      });
-    });
-    registerMesh(
-      new THREE.CylinderGeometry(0.03, 0.03, 4.2, 12),
-      cyberVioletMat,
-      rootGroup,
-      [0, 0, 0],
-    ).mesh.rotation.z = Math.PI / 2;
-  } else if (props.sceneType === "raytrace") {
-    const sphere = registerMesh(
-      new THREE.IcosahedronGeometry(0.75, 3),
-      holoCyanMat,
-      rootGroup,
-      [0.4, -0.1, 0],
-      false,
-      0x00f0ff,
-    );
-    animatedObjects.push({ obj: sphere.mesh, wire: sphere.wire, spin: 0.008 });
-    registerMesh(
-      new THREE.BoxGeometry(1.75, 1.75, 1.75),
-      cyberVioletMat,
-      rootGroup,
-      [0.4, -0.1, 0],
-      true,
-      0xff2a85,
-    );
-
-    const ray1 = registerMesh(
-      new THREE.CylinderGeometry(0.025, 0.025, 2.2, 8),
-      neonMagentaMat,
-      rootGroup,
-      [-1.1, 0.7, 0.2],
-    );
-    ray1.mesh.rotation.z = -0.95;
-    ray1.wire.rotation.z = -0.95;
-
-    const ray2 = registerMesh(
-      new THREE.CylinderGeometry(0.02, 0.02, 2.0, 8),
-      mintMat,
-      rootGroup,
-      [0.8, 1.0, -0.3],
-    );
-    ray2.mesh.rotation.z = 0.55;
-    ray2.wire.rotation.z = 0.55;
-  } else if (props.sceneType === "game") {
-    registerMesh(
-      new THREE.CylinderGeometry(1.4, 0.9, 0.45, 7),
-      cyberVioletMat,
-      rootGroup,
-      [0, -0.6, 0],
-      false,
-      0x9d4edd,
-    );
-    registerMesh(
-      new THREE.ConeGeometry(0.45, 1.1, 6),
-      mintMat,
-      rootGroup,
-      [-0.45, 0.1, -0.2],
-      false,
-      0x2ec4b6,
-    );
-    registerMesh(
-      new THREE.ConeGeometry(0.35, 0.85, 6),
-      holoCyanMat,
-      rootGroup,
-      [0.1, -0.05, -0.4],
-      false,
-      0x00f0ff,
-    );
-    const gem = registerMesh(
-      new THREE.OctahedronGeometry(0.34, 0),
-      neonMagentaMat,
-      rootGroup,
-      [0.55, 0.45, 0.35],
-      false,
-      0xff2a85,
-    );
-    animatedObjects.push({
-      obj: gem.mesh,
-      wire: gem.wire,
-      spin: 0.03,
-      bob: true,
-      phase: 0,
-    });
-  } else if (props.sceneType === "career") {
-    for (let i = 0; i < 8; i++) {
-      const t = (i / 7) * Math.PI * 1.6;
-      const x = Math.cos(t) * 1.1;
-      const z = Math.sin(t) * 1.1;
-      const y = (i - 3.5) * 0.38;
-      const mat = i === 7 ? neonMagentaMat : i > 4 ? mintMat : holoCyanMat;
-      const node = registerMesh(
-        new THREE.OctahedronGeometry(i === 7 ? 0.32 : 0.2, 1),
-        mat,
-        rootGroup,
-        [x, y, z],
-        false,
-        i === 7 ? 0xff2a85 : 0x00f0ff,
-      );
-      animatedObjects.push({ obj: node.mesh, wire: node.wire, spin: 0.02 });
-    }
+    ;[-1.5, -0.5, 0.5, 1.5].forEach((x, i) => {
+      const part = addPart(
+        new THREE.BoxGeometry(0.65, 1, 0.25),
+        i % 2 ? magenta : cyan,
+        [x, 0, 0],
+      )
+      animated.push({ ...part, phase: i * 1.2, bob: true })
+    })
   } else {
-    const hero = registerMesh(
-      new THREE.TorusKnotGeometry(1.05, 0.35, 180, 36),
-      holoCyanMat,
-      rootGroup,
-      [0, 0, 0],
-      false,
-      0xff2a85,
-    );
-    animatedObjects.push({ obj: hero.mesh, wire: hero.wire, spin: 0.007 });
+    const knot = addPart(new THREE.TorusKnotGeometry(0.95, 0.3, 140, 28), cyan)
+    animated.push({ ...knot, spin: 0.008 })
   }
 
-  setMode(props.initialMode);
+  setMode(mode.value)
+}
 
-  let clock = 0;
+onMounted(() => {
+  const el = container.value
+  const w = el.clientWidth || 400
+  const h = el.clientHeight || 320
+  const aspect = w / h
+
+  scene = new THREE.Scene()
+  perspCamera = new THREE.PerspectiveCamera(45, aspect, 0.1, 100)
+  perspCamera.position.set(...camPos)
+
+  const { left, right, top, bottom } = getOrthoBounds(aspect)
+  orthoCamera = new THREE.OrthographicCamera(left, right, top, bottom, 0.1, 100)
+  orthoCamera.position.set(...camPos)
+
+  activeCamera = perspCamera
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+  renderer.setSize(w, h)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  el.appendChild(renderer.domElement)
+
+  controls = new OrbitControls(activeCamera, renderer.domElement)
+  controls.enableDamping = true
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.0)
+  keyLight.position.set(1.8, 2.4, 2.2)
+  keyLight.castShadow = true
+
+  const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.75)
+  fillLight.position.set(-2.0, 0.8, 1.5)
+
+  const interiorLight = new THREE.PointLight(0xfff1d6, 1.4, 4.5)
+  interiorLight.position.set(0, 0.32, 0)
+
+  scene.add(
+    keyLight,
+    fillLight,
+    interiorLight,
+    new THREE.AmbientLight(0x334155, 0.55),
+  )
+
+  rootGroup = new THREE.Group()
+  scene.add(rootGroup)
+
+  buildScene()
+
+  resizeObserver = new ResizeObserver(() => {
+    if (!el.clientWidth || !el.clientHeight) return
+    syncCamerasToSize(el.clientWidth, el.clientHeight)
+    renderer.setSize(el.clientWidth, el.clientHeight)
+  })
+  resizeObserver.observe(el)
+
+  let t = 0
   const animate = () => {
-    frameId = requestAnimationFrame(animate);
-    clock += 0.03;
-    rootGroup.rotation.y += 0.0045;
-    animatedObjects.forEach((item) => {
-      if (item.spin) {
-        item.obj.rotation.y += item.spin;
-        item.obj.rotation.x += item.spin * 0.5;
-        item.wire.rotation.copy(item.obj.rotation);
-      }
-      if (item.bob) {
-        item.obj.position.y += Math.sin(clock + item.phase) * 0.003;
-        item.wire.position.copy(item.obj.position);
-      }
-    });
+    frameId = requestAnimationFrame(animate)
+    t += 0.03
 
-    if (isTransitioning) {
-      camera.position.lerp(targetCamPos, 0.06);
-      if (camera.position.distanceTo(targetCamPos) < 0.02) isTransitioning = false;
+    if (props.sceneType !== "cornellbox") {
+      rootGroup.rotation.y += 0.004
     }
 
-    controls.update();
-    renderer.render(scene, camera);
-  };
-  animate();
-});
+    animated.forEach((item) => {
+      if (item.spin) {
+        item.mesh.rotation.y += item.spin
+        item.wire.rotation.copy(item.mesh.rotation)
+      }
+      if (item.bob) {
+        item.mesh.position.y = Math.sin(t + item.phase) * 0.08
+        item.wire.position.copy(item.mesh.position)
+      }
+    })
+
+    controls.update()
+    renderer.render(scene, activeCamera)
+  }
+  animate()
+})
 
 onUnmounted(() => {
-  cancelAnimationFrame(frameId);
-  resizeObserver?.disconnect();
-  controls?.dispose();
-  renderer?.dispose();
-});
+  cancelAnimationFrame(frameId)
+  resizeObserver?.disconnect()
+  controls?.dispose()
+  renderer?.dispose()
+})
 </script>
 
 <template>
   <div
-    class="relative w-full h-full rounded-xl overflow-hidden border border-fuchsia-500/40 bg-[#07070D]/90 backdrop-blur shadow-[0_0_30px_rgba(255,42,133,0.12)]"
+    class="relative w-full h-full rounded-xl overflow-hidden border border-fuchsia-500/40 bg-[#07070D]/90"
   >
-    <!-- Cyber grid + subtle corner HUD brackets -->
     <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:18px_18px] opacity-20"
-    />
-    <div
-      class="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan-400 z-20"
-    />
-    <div
-      class="pointer-events-none absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-fuchsia-500 z-20"
-    />
-    <div
-      class="pointer-events-none absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-fuchsia-500 z-20"
-    />
-    <div
-      class="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-cyan-400 z-20"
+      ref="container"
+      class="w-full h-full cursor-grab active:cursor-grabbing"
     />
 
-    <div ref="container" class="w-full h-full cursor-grab active:cursor-grabbing relative z-10" />
-
     <div
-      class="absolute top-2.5 left-3 z-20 font-mono text-[10px] px-2 py-0.5 rounded bg-black/80 border border-cyan-400/50 text-cyan-300 uppercase tracking-wider"
+      class="absolute top-2.5 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-black/80 border border-cyan-400/50 text-cyan-300 uppercase"
     >
-      ✦ SYS // {{ sceneType }}
+      {{ sceneType }}
     </div>
 
     <div
-      class="absolute top-2.5 right-3 z-20 flex gap-1 bg-black/80 p-1 rounded border border-fuchsia-500/40 font-mono text-[10px]"
+      class="absolute top-2.5 right-3 flex gap-1 bg-black/80 p-1 rounded border border-fuchsia-500/40 font-mono text-[10px]"
     >
       <button
-        v-for="c in ['default', 'macro', 'wide']"
-        :key="c"
-        @click="setCameraPreset(c)"
+        v-for="p in ['perspective', 'orthographic']"
+        :key="p"
+        @click="setProjection(p)"
         :class="
-          camPreset === c
-            ? 'bg-fuchsia-500 text-white font-bold shadow-[0_0_10px_#ff2a85]'
-            : 'text-slate-400 hover:text-cyan-300'
+          projection === p
+            ? 'bg-fuchsia-500 text-white font-bold'
+            : 'text-slate-400'
         "
-        class="px-1.5 py-0.5 rounded uppercase transition cursor-pointer"
+        class="px-1.5 py-0.5 rounded uppercase cursor-pointer"
       >
-        {{ c }}
+        {{ p }}
       </button>
     </div>
 
     <div
-      class="absolute bottom-2.5 left-3 z-20 flex gap-1 bg-black/80 p-1 rounded border border-cyan-500/40 font-mono text-[10px]"
+      class="absolute bottom-2.5 left-3 flex gap-1 bg-black/80 p-1 rounded border border-cyan-500/40 font-mono text-[10px]"
     >
       <button
         v-for="m in ['shaded', 'normals', 'wireframe']"
         :key="m"
         @click="setMode(m)"
         :class="
-          mode === m
-            ? 'bg-cyan-400 text-slate-950 font-bold shadow-[0_0_10px_#00f0ff]'
-            : 'text-slate-400 hover:text-fuchsia-300'
+          mode === m ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-400'
         "
-        class="px-2 py-0.5 rounded uppercase transition cursor-pointer"
+        class="px-2 py-0.5 rounded uppercase cursor-pointer"
       >
         {{ m }}
       </button>
