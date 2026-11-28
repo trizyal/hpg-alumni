@@ -20,23 +20,5 @@
     "prettier": "^3.10.1",
     "prettier-plugin-slidev": "^1.0.5",
     "prettier-plugin-tailwindcss": "^0.8.1"
-  },
-  "prettier": {
-    "semi": false,
-    "overrides": [
-      {
-        "files": [
-          "slides.md",
-          "pages/*.md"
-        ],
-        "options": {
-          "tabWidth": 2,
-          "parser": "slidev",
-          "plugins": [
-            "prettier-plugin-slidev"
-          ]
-        }
-      }
-    ]
   }
 }

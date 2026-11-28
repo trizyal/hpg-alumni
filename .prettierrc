@@ -1,0 +1,22 @@
+{
+  "plugins": ["prettier-plugin-slidev", "prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./style.css",
+  "printWidth": 80,
+  "semi": false,
+  "trailingComma": "all",
+  "overrides": [
+    {
+      "files": ["slides.md"],
+      "options": {
+        "parser": "slidev"
+      }
+    },
+    {
+      "files": ["pages/*.md"],
+      "options": {
+        "parser": "html",
+        "plugins": ["prettier-plugin-tailwindcss"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+permissions:
+  '@slidev/cli':
+    skills: true
+skills:
+  dirs:
+    - .github/skills
