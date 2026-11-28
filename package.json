@@ -16,11 +16,27 @@
     "vue": "^3.5.33"
   },
   "devDependencies": {
-    "@eslint/markdown": "^9.0.0",
-    "eslint": "^10.15.0",
     "eslint-plugin-vue": "^10.12.1",
     "prettier": "^3.10.1",
     "prettier-plugin-slidev": "^1.0.5",
     "prettier-plugin-tailwindcss": "^0.8.1"
+  },
+  "prettier": {
+    "semi": false,
+    "overrides": [
+      {
+        "files": [
+          "slides.md",
+          "pages/*.md"
+        ],
+        "options": {
+          "tabWidth": 2,
+          "parser": "slidev",
+          "plugins": [
+            "prettier-plugin-slidev"
+          ]
+        }
+      }
+    ]
   }
 }
