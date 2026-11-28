@@ -2,7 +2,7 @@
 theme: default
 title: From University Engines to Shipping Pixels
 transition: view-transition
-class: bg-[#06060B] text-slate-100 overflow-hidden
+class: bg-slate-950 text-slate-100 overflow-hidden
 fonts:
   sans: "Space Grotesk"
   mono: "JetBrains Mono"
@@ -12,17 +12,17 @@ fonts:
 <div class="grid grid-cols-12 gap-8 h-full items-center relative">
   <div v-motion :initial="{ scale: 0.65, opacity: 0 }" :enter="{ scale: 1, opacity: 1, transition: { duration: 650, type: 'spring' } }" class="col-span-7">
     <div style="view-transition-name: section-tag" class="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-fuchsia-400 uppercase mb-3 px-2.5 py-1 rounded border border-fuchsia-500/40 bg-fuchsia-500/10">
-      <span>&#10022; 01 // ALUMNI TALK</span>
-      <span class="text-cyan-400">• MSc GRAPHICS & GAMES</span>
+      <span>&#10022; 01 //
+      HIGH PERFORMANCE GRAPHICS AND GAMES ENGINEERING</span>
     </div>
     <h1 class="text-5xl font-bold tracking-tight leading-tight mb-4">
-      From Uni Engines to
+      From HPG to the
       <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-purple-400">
-        Shipping Pixels.
+        Games Industry.
       </span>
     </h1>
     <p class="text-slate-300 text-base mb-5">
-      Hi, I'm <strong class="text-white">[Your Name]</strong> — alumni of this exact course, now a Graphics Programmer at <strong class="text-cyan-300">[Studio Name]</strong>.
+      Hi, I'm <strong class="text-white">Tej</strong>  now a Graphics Programmer at <strong class="text-cyan-300">Red Kite Games</strong>.
     </p>
     <!-- Cyber pixel wave accent strip -->
     <div class="flex items-center gap-1 mb-5 opacity-80">
@@ -90,12 +90,12 @@ fonts:
 </div>
 <div class="grid grid-cols-2 gap-5">
   <div v-click v-motion :initial="{ scale: 1.3, opacity: 0 }" :enter="{ scale: 1, opacity: 1 }" class="p-5 rounded-xl bg-gradient-to-br from-cyan-950/40 to-slate-950 border border-cyan-500/40">
-    <span class="font-mono text-xs text-cyan-400">LEVEL 03 • FOUNDATIONS</span>
+    <span class="font-mono text-xs text-cyan-400">LEVEL 03 &bull; FOUNDATIONS</span>
     <h3 class="font-bold text-lg mt-1 mb-2 text-white">OpenGL, Linear Algebra & C++ Memory</h3>
     <p class="text-xs text-slate-300 leading-relaxed">Going from "how do I draw a triangle?" to mastering MVP matrices, manual memory management, and cache-friendly data layouts.</p>
   </div>
   <div v-click v-motion :initial="{ scale: 1.3, opacity: 0 }" :enter="{ scale: 1, opacity: 1 }" class="p-5 rounded-xl bg-gradient-to-br from-fuchsia-950/40 to-slate-950 border border-fuchsia-500/40">
-    <span class="font-mono text-xs text-fuchsia-400">LEVEL 04 (MSc) • HIGH PERFORMANCE</span>
+    <span class="font-mono text-xs text-fuchsia-400">LEVEL 04 (MSc) &bull; HIGH PERFORMANCE</span>
     <h3 class="font-bold text-lg mt-1 mb-2 text-white">Modern APIs, Parallelism & Profiling</h3>
     <p class="text-xs text-slate-300 leading-relaxed">Multithreading, Vulkan/DX12 command buffers, RenderDoc frame captures, and engineering engines under strict 60fps constraints.</p>
   </div>
@@ -250,7 +250,7 @@ fonts:
   <!-- Decorative Holographic Glow Orb -->
   <div class="pointer-events-none absolute w-72 h-72 rounded-full bg-gradient-to-tr from-cyan-500/15 via-fuchsia-500/15 to-purple-500/15 blur-3xl" />
 
-  <div style="view-transition-name: section-tag" class="font-mono text-xs tracking-widest text-fuchsia-400 uppercase mb-3">&#10022; 09 // TARGET_LOCKED • Q&A</div>
+  <div style="view-transition-name: section-tag" class="font-mono text-xs tracking-widest text-fuchsia-400 uppercase mb-3">&#10022; 09 // TARGET_LOCKED &bull; Q&A</div>
   <h2 class="text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300">
     Ask Me Anything!
   </h2>
