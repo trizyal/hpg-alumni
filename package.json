@@ -16,9 +16,9 @@
     "vue": "^3.5.33"
   },
   "devDependencies": {
+    "@unocss/eslint-plugin": "^66.13.0",
     "eslint-plugin-vue": "^10.12.1",
     "prettier": "^3.10.1",
-    "prettier-plugin-slidev": "^1.0.5",
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "prettier-plugin-slidev": "^1.0.5"
   }
 }

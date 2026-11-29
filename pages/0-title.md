@@ -1,4 +1,4 @@
-<!-- SLIDE 1: WHO AM I? -->
+<!-- SLIDE 0: TITLE -->
 <div class="relative grid h-full grid-cols-12 items-center gap-8">
   <div
     class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
@@ -14,13 +14,13 @@
       class="mb-3 inline-flex items-center gap-2 border border-fuchsia-500/40 bg-fuchsia-500/10 px-2.5 py-1 font-mono text-xs tracking-widest text-fuchsia-400 uppercase"
     >
       <span
-        >&#10022; 01 // HIGH PERFORMANCE GRAPHICS AND GAMES ENGINEERING</span
+        >&#10022; 00 // HIGH PERFORMANCE GRAPHICS AND GAMES ENGINEERING</span
       >
     </div>
     <h1 class="mb-4 text-5xl leading-tight font-bold tracking-tight">
       From HPG to the
       <span
-        class="bg-linear-to-r from-cyan-400 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent"
+        class="bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent"
       >
         Games Industry.
       </span>
