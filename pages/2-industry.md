@@ -6,7 +6,7 @@
   <div class="col-span-7">
     <div
       style="view-transition-name: section-tag"
-      class="mb-1 font-mono text-xs text-cyan-400"
+      class="mb-1 font-mono text-xs text-fuchsia-400"
     >
       &#10022; 02 // SYSTEM_ROLE
     </div>
@@ -29,10 +29,10 @@
         v-motion
         :initial="{ scale: 0.7, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-xl border-y border-r border-l-4 border-cyan-400 border-slate-800 bg-slate-950/90 p-3.5"
+        class="border-y border-r border-l-4 border-cyan-400 border-slate-800 bg-zinc-950/40 p-2"
       >
         <div class="font-mono text-xs font-bold text-cyan-400">
-          01 // RENDER FEATURES & SHADERS
+          01 // RENDER FEATURES
         </div>
         <p class="mt-1 text-xs text-slate-300">
           Lighting passes, PBR materials, shadows, and post-FX that define the
@@ -44,15 +44,15 @@
         v-motion
         :initial="{ scale: 0.7, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-xl border-y border-r border-l-4 border-fuchsia-500 border-slate-800 bg-slate-950/90 p-3.5"
+        class="border-y border-r border-l-4 border-fuchsia-500 border-slate-800 bg-zinc-950/40 p-2"
       >
         <div class="font-mono text-xs font-bold text-fuchsia-400">
-          02 // FRAME BUDGET OPTIMIZATION
+          02 // PERFORMANCE OPTIMIZATION
         </div>
         <p class="mt-1 text-xs text-slate-300">
-          Profiling GPU bottlenecks in RenderDoc/PIX to hit a locked
+          Profiling GPU bottlenecks with Frame Profilers to hit a locked
           <strong class="text-cyan-300">16.6ms (60fps)</strong> or
-          <strong class="text-fuchsia-300">8.3ms (120fps)</strong>.
+          <strong class="text-fuchsia-300">33.3ms (30fps)</strong>.
         </p>
       </div>
       <div
@@ -60,14 +60,14 @@
         v-motion
         :initial="{ scale: 0.7, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-xl border-y border-r border-l-4 border-purple-400 border-slate-800 bg-slate-950/90 p-3.5"
+        class="border-y border-r border-l-4 border-purple-400 border-slate-800 bg-zinc-950/40 p-2"
       >
         <div class="font-mono text-xs font-bold text-purple-400">
-          03 // TECH ART & ENGINE PIPELINES
+          03 // ENGINE MODIFICATIONS
         </div>
-        <p class="mt-1 text-xs text-slate-300">
-          Building tools so artists can push visual fidelity without melting
-          console memory or GPU budgets.
+        <p class="text-xs text-slate-300">
+          Building tools and adding features to the engine so artists can push
+          visual fidelity without melting console memory or GPU budgets.
         </p>
       </div>
     </div>

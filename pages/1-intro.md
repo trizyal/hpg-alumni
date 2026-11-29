@@ -32,7 +32,7 @@
       v-motion
       :initial="{ scale: 0.7, opacity: 0 }"
       :enter="{ scale: 1, opacity: 1 }"
-      class="border-y border-r border-l-4 border-cyan-400 border-slate-800 bg-slate-950/90 p-3.5"
+      class="border-y border-r border-l-4 border-cyan-400 border-slate-800 bg-zinc-950/40 p-3.5"
     >
       <div class="font-mono text-xs font-bold text-cyan-400">
         01 // ENTER COMPUTER SCIENCE
@@ -48,7 +48,7 @@
       v-motion
       :initial="{ scale: 0.7, opacity: 0 }"
       :enter="{ scale: 1, opacity: 1 }"
-      class="border-y border-r border-l-4 border-fuchsia-500 border-slate-800 bg-slate-950/90 p-3.5"
+      class="border-y border-r border-l-4 border-fuchsia-500 border-slate-800 bg-zinc-950/40 p-3.5"
     >
       <div class="font-mono text-xs font-bold text-fuchsia-400">
         02 // ENTER GRAPHICS
@@ -64,7 +64,7 @@
       v-motion
       :initial="{ scale: 0.7, opacity: 0 }"
       :enter="{ scale: 1, opacity: 1 }"
-      class="border-y border-r border-l-4 border-purple-400 border-slate-800 bg-slate-950/90 p-3.5"
+      class="border-y border-r border-l-4 border-purple-400 border-slate-800 bg-zinc-950/40 p-3.5"
     >
       <div class="font-mono text-xs font-bold text-purple-400">
         03 // ENTER HIGH PERFORMANCE GRAPHICS
