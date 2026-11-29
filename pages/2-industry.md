@@ -25,7 +25,7 @@
     </h2>
     <div class="space-y-3">
       <div
-        v-click
+        v-click="1"
         v-motion
         :initial="{ scale: 0.7, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
@@ -40,7 +40,7 @@
         </p>
       </div>
       <div
-        v-click
+        v-click="2"
         v-motion
         :initial="{ scale: 0.7, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
@@ -56,7 +56,7 @@
         </p>
       </div>
       <div
-        v-click
+        v-click="3"
         v-motion
         :initial="{ scale: 0.7, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
@@ -72,12 +72,39 @@
       </div>
     </div>
   </div>
-  <div
-    v-motion
-    :initial="{ scale: 0.5, opacity: 0 }"
-    :enter="{ scale: 1, opacity: 1, transition: { duration: 700 } }"
-    class="col-span-5 h-80"
-  >
-    <ShaderViewport sceneType="pipeline" initialMode="shaded" />
+
+  <!-- Right: Stacked Images appearing on top of older ones -->
+  <div class="relative col-span-5 flex h-96 items-center justify-center">
+    <!-- Image 1: Tall / Portrait -->
+    <div
+      v-click="1"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute z-10 flex items-center justify-center -rotate-2"
+    >
+      <ImageSpotlight src="hazel.jpg" aspect="portrait" label="01 // HAZEL" />
+    </div>
+    <!-- Image 2 (stacks on top of Image 1) -->
+    <div
+      v-click="2"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute z-20 flex w-full items-center justify-center translate-x-2 translate-y-2 rotate-1"
+    >
+      <ImageSpotlight src="unreal_insights.png" label="02 // UNREAL_INSIGHTS" />
+    </div>
+    <!-- Image 3 (stacks on top of Image 2) -->
+    <div
+      v-click="3"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute z-30 flex w-full items-center justify-center translate-x-4 translate-y-4 -rotate-1"
+    >
+      <!-- TODO: add that meme here -->
+      <ImageSpotlight src="image-3.png" label="03 // I_AM_GRAPHICS" />
+    </div>
   </div>
 </div>
