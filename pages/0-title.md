@@ -25,33 +25,20 @@
         Games Industry.
       </span>
     </h1>
-    <p class="mb-5 text-base text-slate-300">
-      Hi, I'm <strong class="text-white">Tej</strong> now a Graphics Programmer
-      at <strong class="text-cyan-300">Red Kite Games</strong>.
-    </p>
+    <div class="mb-5 space-y-2 text-slate-300">
+      <p>&#10022; Hi, I'm Tej. I graduated in 2025.</p>
+      <p>&#10022; Graphics Programmer at Red Kite Games.</p>
+    </div>
     <!-- Cyber pixel wave accent strip -->
     <div class="mb-5 flex items-center gap-1 opacity-80">
       <span class="h-1.5 w-8 bg-cyan-400" />
       <span class="h-1.5 w-4 bg-fuchsia-500" />
       <span class="h-1.5 w-12 bg-purple-500" />
       <span class="h-1.5 w-3 bg-teal-400" />
-      <span class="ml-2 font-mono text-xs text-fuchsia-400"
-        >&#10022; RENDER_ONLINE</span
-      >
-    </div>
-    <div class="flex gap-2.5 font-mono text-xs">
-      <span
-        class="border border-cyan-400/50 bg-cyan-950/60 px-3 py-1.5 text-cyan-300"
-        >C++ / HLSL / GLSL</span
-      >
-      <span
-        class="border border-fuchsia-400/50 bg-fuchsia-950/60 px-3 py-1.5 text-fuchsia-300"
-        >DX12 / Vulkan</span
-      >
-      <span
-        class="border border-purple-400/50 bg-purple-950/60 px-3 py-1.5 text-purple-300"
-        >Real-Time Raytracing</span
-      >
+      <span class="ml-2 font-mono text-xs text-fuchsia-400">
+        // RENDER_THREAD
+      </span>
+      <span class="ml-2 font-mono text-xs text-teal-400"> ACTIVE </span>
     </div>
   </div>
   <div
