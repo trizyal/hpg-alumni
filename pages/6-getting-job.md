@@ -6,7 +6,7 @@
   <div class="col-span-7">
     <div
       style="view-transition-name: section-tag"
-      class="mb-1 font-mono text-xs text-cyan-400"
+      class="mb-1 font-mono text-xs text-purple-400"
     >
       &#10022; 06 // SYSTEM_HINTS
     </div>
@@ -14,8 +14,8 @@
       My
       <span
         class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent"
-        >Recommendations</span
-      >
+        >Recommendations
+      </span>
     </h2>
     <div class="space-y-2.5 text-xs">
       <div
@@ -23,11 +23,11 @@
         v-motion
         :initial="{ scale: 0.75, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-lg border-y border-r border-l-4 border-cyan-400 border-slate-800 bg-slate-950/90 p-3.5"
+        class="border-y border-r border-l-4 border-cyan-400 bg-zinc-950/40 p-3.5"
       >
-        <strong class="text-cyan-300"
-          >1. Your FYP & Custom C++ Demos Are Your Golden Ticket:</strong
-        >
+        <strong class="text-cyan-300">
+          1. Your FYP & Custom C++ Demos Are Your Golden Ticket:
+        </strong>
         Studios care way more about a small custom renderer with clean GitHub
         code than a drag-and-drop template game.
       </div>
@@ -36,7 +36,7 @@
         v-motion
         :initial="{ scale: 0.75, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-lg border-y border-r border-l-4 border-slate-800 border-teal-400 bg-slate-950/90 p-3.5"
+        class="border-y border-r border-l-4 border-teal-400 bg-zinc-950/40 p-3.5"
       >
         <strong class="text-teal-300">2. Show Frame-Time Telemetry:</strong>
         Include a README with RenderDoc captures and before/after GPU timings
@@ -47,7 +47,7 @@
         v-motion
         :initial="{ scale: 0.75, opacity: 0 }"
         :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-lg border-y border-r border-l-4 border-fuchsia-500 border-slate-800 bg-slate-950/90 p-3.5"
+        class="border-y border-r border-l-4 border-fuchsia-500 bg-zinc-950/40 p-3.5"
       >
         <strong class="text-fuchsia-300">3. Nail C++ & 3D Math Basics:</strong>
         Dot/cross products, coordinate spaces, and memory ownership come up in
@@ -59,8 +59,11 @@
     v-motion
     :initial="{ scale: 1.4, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1, transition: { duration: 700 } }"
-    class="col-span-5 h-80"
+    class="col-span-5 h-[420px]"
   >
-    <ShaderViewport sceneType="career" initialMode="shaded" />
+    <PdfScroller
+      :pages="['resume-1.png', 'resume-2.png']"
+      label="CV // SCROLLABLE_PREVIEW"
+    />
   </div>
 </div>

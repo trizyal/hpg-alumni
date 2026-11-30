@@ -1,4 +1,4 @@
-<!-- SLIDE 5: THE JOY OF MAKING A GAME -->
+<!-- SLIDE 5: How I got a Job -->
 <div class="flex h-full w-full flex-col justify-between">
   <div
     class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
