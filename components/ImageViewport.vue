@@ -30,26 +30,28 @@ const resolvedSrc = computed(() =>
 )
 
 const aspectClass = computed(() => {
-  if (props.aspect === "portrait") return "max-h-[24rem] aspect-[3/4] w-auto"
+  if (props.aspect === "portrait") return "max-h-[100%] max-w-[100%]"
   if (props.aspect === "square") return "max-h-[22rem] aspect-square w-auto"
-  return "aspect-video w-full"
+  return "w-full h-auto"
 })
 </script>
 
 <template>
-  <div
-    :class="aspectClass"
-    class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
-  >
-    <img
-      :src="resolvedSrc"
-      :alt="alt || label"
-      class="h-full w-full object-cover"
-    />
+  <div class="inline-flex flex-col items-start gap-1.5">
+    <div
+      :class="aspectClass"
+      class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
+    >
+      <img
+        :src="resolvedSrc"
+        :alt="alt || label"
+        class="h-full w-full object-cover"
+      />
+    </div>
 
     <div
       v-if="label"
-      class="absolute bottom-2.5 left-3 border border-cyan-400/50 bg-black/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase"
+      class="border border-cyan-400/80 bg-black/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase"
     >
       {{ label }}
     </div>
