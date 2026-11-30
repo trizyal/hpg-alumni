@@ -3,45 +3,22 @@
   <div
     class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
   />
-  <div class="col-span-8">
+  <div class="col-span-7">
     <div
       style="view-transition-name: section-tag"
       class="mb-1 font-mono text-xs text-cyan-400"
     >
-      &#10022; 08 // DATA_STREAM
+      &#10022; 08 // SYSTEM_QUERY
     </div>
-    <h2 class="mb-4 text-3xl font-bold">Questions You're Probably Thinking</h2>
+    <h2 class="mb-4 text-3xl font-bold">
+      Questions You're
+      <span
+        class="bg-gradient-to-r from-fuchsia-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent"
+      >
+        Probably Thinking
+      </span>
+    </h2>
     <div class="space-y-2.5 text-xs">
-      <div
-        v-click
-        v-motion
-        :initial="{ scale: 1.2, opacity: 0 }"
-        :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-lg border border-cyan-500/30 bg-slate-950/90 p-3"
-      >
-        <div class="font-mono font-bold text-cyan-400">
-          Q: Do I need to be a math genius?
-        </div>
-        <div class="mt-0.5 text-slate-300">
-          No—you need strong intuition for vectors, matrices, and trig, plus
-          knowing how to visualize spaces.
-        </div>
-      </div>
-      <div
-        v-click
-        v-motion
-        :initial="{ scale: 1.2, opacity: 0 }"
-        :enter="{ scale: 1, opacity: 1 }"
-        class="rounded-lg border border-purple-500/30 bg-slate-950/90 p-3"
-      >
-        <div class="font-mono font-bold text-purple-400">
-          Q: Unreal/Unity vs. Custom C++ Engine for portfolio?
-        </div>
-        <div class="mt-0.5 text-slate-300">
-          Custom C++ (OpenGL/DX12/Vulkan) proves you understand the metal;
-          custom shaders in UE5 are a great bonus.
-        </div>
-      </div>
       <div
         v-click
         v-motion
@@ -53,18 +30,78 @@
           Q: Is crunch still everywhere?
         </div>
         <div class="mt-0.5 text-slate-300">
-          The industry has improved hugely—ask studios directly about work-life
-          balance during interviews!
+          The industry has improved hugely. Red Kite have no crunch. But there
+          are certain scenarios where I can see it being a reality in some
+          studios.
+        </div>
+      </div>
+      <div
+        v-click
+        v-motion
+        :initial="{ scale: 1.2, opacity: 0 }"
+        :enter="{ scale: 1, opacity: 1 }"
+        class="rounded-lg border border-cyan-500/30 bg-slate-950/90 p-3"
+      >
+        <div class="font-mono font-bold text-cyan-400">
+          Q: Do interviews require memorisation?
+        </div>
+        <div class="mt-0.5 text-slate-300">
+          I would say it requires visualisation and experience more than
+          anything else.
+        </div>
+      </div>
+      <div
+        v-click
+        v-motion
+        :initial="{ scale: 1.2, opacity: 0 }"
+        :enter="{ scale: 1, opacity: 1 }"
+        class="rounded-lg border border-purple-500/30 bg-slate-950/90 p-3"
+      >
+        <div class="font-mono font-bold text-purple-400">
+          Q: Has AI affected your job?
+        </div>
+        <div class="mt-0.5 text-slate-300">
+          Short answer: not in a way that worries me. <br />
+          Long answer: if you want, I will yap.
         </div>
       </div>
     </div>
   </div>
-  <div
-    v-motion
-    :initial="{ scale: 0.5, opacity: 0 }"
-    :enter="{ scale: 1, opacity: 1 }"
-    class="col-span-4 h-72"
-  >
-    <ShaderViewport sceneType="hero" initialMode="wireframe" />
+  <div class="relative col-span-5 flex h-96 items-center justify-center">
+    <div
+      v-click="1"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute flex w-full"
+    >
+      <ImageViewport
+        src="crunch.jpg"
+        aspect="portrait"
+        label="01 // CRUNCH_CULTURE"
+      />
+    </div>
+    <div
+      v-click="2"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute flex w-full"
+    >
+      <ImageViewport
+        src="question.png"
+        aspect="square"
+        label="02 // INTERVIEW_QUESTIONS"
+      />
+    </div>
+    <div
+      v-click="3"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute flex w-full"
+    >
+      <ImageViewport src="ai.png" aspect="landscape" label="03 // AI_EFFECTS" />
+    </div>
   </div>
 </div>
