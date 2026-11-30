@@ -1,4 +1,4 @@
-<!-- SLIDE 9: CONTACT ME -->
+<!-- SLIDE 10: CONTACT ME -->
 <div
   class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
 />
@@ -17,7 +17,7 @@
     style="view-transition-name: section-tag"
     class="mb-3 font-mono text-xs tracking-widest text-fuchsia-400 uppercase"
   >
-    &#10022; 09 // TARGET_LOCKED &bull; Q&A
+    &#10022; 10 // SYSTEM_KILL &bull; Q&A
   </div>
   <h2
     class="mb-4 bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300 bg-clip-text text-5xl font-bold text-transparent"

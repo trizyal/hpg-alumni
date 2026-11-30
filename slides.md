@@ -106,5 +106,15 @@ class: bg-slate-950 text-slate-100 overflow-hidden
 fonts:
   sans: "Space Grotesk"
   mono: "JetBrains Mono"
-src: ./pages/9-outro.md
+src: ./pages/9-showcase.md
+---
+
+---
+theme: default
+transition: view-transition
+class: bg-slate-950 text-slate-100 overflow-hidden
+fonts:
+  sans: "Space Grotesk"
+  mono: "JetBrains Mono"
+src: ./pages/10-outro.md
 ---
