@@ -104,7 +104,11 @@
       class="absolute z-30 flex w-full items-center justify-center translate-x-4 translate-y-4 -rotate-1"
     >
       <!-- TODO: add that meme here -->
-      <ImageSpotlight src="image-3.png" label="03 // I_AM_GRAPHICS" />
+      <ImageSpotlight
+        src="unreal_code.jpg"
+        aspect="square"
+        label="03 // UNREAL ENGINE"
+      />
     </div>
   </div>
 </div>

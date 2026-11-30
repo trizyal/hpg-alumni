@@ -29,11 +29,11 @@ const resolvedSrc = computed(() =>
     : `${assetPath}${props.src}`,
 )
 
-const aspectClass = computed(() =>
-  props.aspect === "portrait"
-    ? "max-h-[24rem] aspect-[3/4] w-auto"
-    : "aspect-video w-full",
-)
+const aspectClass = computed(() => {
+  if (props.aspect === "portrait") return "max-h-[24rem] aspect-[3/4] w-auto"
+  if (props.aspect === "square") return "max-h-[22rem] aspect-square w-auto"
+  return "aspect-video w-full"
+})
 </script>
 
 <template>
@@ -49,7 +49,7 @@ const aspectClass = computed(() =>
 
     <div
       v-if="label"
-      class="absolute top-2.5 left-3 border border-cyan-400/50 bg-black/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase"
+      class="absolute bottom-2.5 left-3 border border-cyan-400/50 bg-black/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase"
     >
       {{ label }}
     </div>
