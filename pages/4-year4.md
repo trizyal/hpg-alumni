@@ -32,14 +32,14 @@
       </div>
       <div
         v-click="3"
-        class="rounded border border-fuchsia-500/40 bg-fuchsia-950/40 p-2.5"
+        class="border border-fuchsia-500/40 bg-fuchsia-950/40 p-2.5"
       >
         <span class="text-fuchsia-400">&#10022;</span>
         Understand profiling and frame captures.
       </div>
       <div
         v-click="4"
-        class="rounded border border-purple-500/40 bg-purple-950/40 p-2.5"
+        class="border border-purple-500/40 bg-purple-950/40 p-2.5"
       >
         <span class="text-purple-400">&#10022;</span>
         Utilising everything when you are making the engine and game.

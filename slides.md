@@ -76,6 +76,16 @@ class: bg-slate-950 text-slate-100 overflow-hidden
 fonts:
   sans: "Space Grotesk"
   mono: "JetBrains Mono"
+src: ./pages/6.1-what-to-do.md
+---
+
+---
+theme: default
+transition: view-transition
+class: bg-slate-950 text-slate-100 overflow-hidden
+fonts:
+  sans: "Space Grotesk"
+  mono: "JetBrains Mono"
 src: ./pages/7-working-professional.md
 ---
 
