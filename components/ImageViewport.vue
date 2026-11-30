@@ -39,7 +39,7 @@ const aspectClass = computed(() => {
 <template>
   <div
     :class="aspectClass"
-    class="relative overflow-hidden rounded-lg border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
+    class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
   >
     <img
       :src="resolvedSrc"

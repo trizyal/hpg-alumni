@@ -4,9 +4,9 @@
 />
 <div
   style="view-transition-name: section-tag"
-  class="mb-1 font-mono text-xs text-fuchsia-400"
+  class="mb-1 font-mono text-xs text-cyan-400"
 >
-  &#10022; 03 // SKILL_TREE_UNLOCKED
+  &#10022; 03 // SYSTEM_EDUCATION
 </div>
 <h2
   v-motion
@@ -24,26 +24,24 @@
   v-motion
   :initial="{ scaleX: 0.3, opacity: 0 }"
   :enter="{ scaleX: 1, opacity: 1, transition: { duration: 600 } }"
-  class="mb-5 flex items-center justify-between rounded-xl border border-purple-500/30 bg-black/80 p-3 font-mono text-xs"
+  class="mb-5 flex items-center justify-between border border-fuchsia-500/30 bg-zinc-950/40 p-3 font-mono text-xs"
 >
-  <span
-    class="rounded border border-cyan-400/50 bg-cyan-500/20 px-2.5 py-1 text-cyan-300"
+  <span class="border border-cyan-400/50 bg-cyan-500/20 px-2 py-1 text-cyan-300"
     >LOCAL SPACE</span
   >
-  <span class="text-fuchsia-400">──[ Model ]──▶</span>
+  <span class="text-fuchsia-400">x [ Model ] =</span>
   <span
-    class="rounded border border-purple-400/50 bg-purple-500/20 px-2.5 py-1 text-purple-300"
+    class="border border-purple-400/50 bg-purple-500/20 px-2 py-1 text-purple-300"
     >WORLD SPACE</span
   >
-  <span class="text-cyan-400">──[ View ]──▶</span>
+  <span class="text-cyan-400">x [ View ] =</span>
   <span
-    class="rounded border border-fuchsia-400/50 bg-fuchsia-500/20 px-2.5 py-1 text-fuchsia-300"
-    >CLIP SPACE</span
+    class="border border-fuchsia-400/50 bg-fuchsia-500/20 px-2 py-1 text-fuchsia-300"
+    >VIEW SPACE</span
   >
-  <span class="text-teal-400">──[ Raster ]──▶</span>
-  <span
-    class="rounded border border-teal-400/50 bg-teal-500/20 px-2.5 py-1 text-teal-300"
-    >SCREEN PIXELS</span
+  <span class="text-teal-400">x [ Projection ] =</span>
+  <span class="border border-teal-400/50 bg-teal-500/20 px-2 py-1 text-teal-300"
+    >CLIP SPACE</span
   >
 </div>
 <div class="grid grid-cols-2 gap-5">
@@ -52,17 +50,17 @@
     v-motion
     :initial="{ scale: 1.3, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-950/40 to-slate-950 p-5"
+    class="border border-cyan-500/40 bg-gradient-to-br from-cyan-950/40 to-slate-950 p-5"
   >
     <span class="font-mono text-xs text-cyan-400"
       >LEVEL 03 &bull; FOUNDATIONS</span
     >
     <h3 class="mt-1 mb-2 text-lg font-bold text-white">
-      OpenGL, Linear Algebra & C++ Memory
+      OpenGL, Linear Algebra & C++
     </h3>
     <p class="text-xs leading-relaxed text-slate-300">
-      Going from "how do I draw a triangle?" to mastering MVP matrices, manual
-      memory management, and cache-friendly data layouts.
+      Going from "how do I draw a triangle?" to MVP matrices, memory management,
+      and structured buffers.
     </p>
   </div>
   <div
@@ -70,17 +68,17 @@
     v-motion
     :initial="{ scale: 1.3, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="rounded-xl border border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-950/40 to-slate-950 p-5"
+    class="border border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-950/40 to-slate-950 p-5"
   >
     <span class="font-mono text-xs text-fuchsia-400"
-      >LEVEL 04 (MSc) &bull; HIGH PERFORMANCE</span
+      >LEVEL 04 &bull; HIGH PERFORMANCE GRAPHICS</span
     >
     <h3 class="mt-1 mb-2 text-lg font-bold text-white">
       Modern APIs, Parallelism & Profiling
     </h3>
     <p class="text-xs leading-relaxed text-slate-300">
-      Multithreading, Vulkan/DX12 command buffers, RenderDoc frame captures, and
-      engineering engines under strict 60fps constraints.
+      Multithreading, Vulkan command buffers, RenderDoc frame captures, and make
+      make engines.
     </p>
   </div>
 </div>

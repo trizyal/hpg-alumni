@@ -83,7 +83,7 @@
       :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
       class="absolute z-10 flex items-center justify-center -rotate-2"
     >
-      <ImageSpotlight src="hazel.jpg" aspect="portrait" label="01 // HAZEL" />
+      <ImageViewport src="hazel.jpg" aspect="portrait" label="01 // HAZEL" />
     </div>
     <!-- Image 2 (stacks on top of Image 1) -->
     <div
@@ -93,7 +93,7 @@
       :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
       class="absolute z-20 flex w-full items-center justify-center translate-x-2 translate-y-2 rotate-1"
     >
-      <ImageSpotlight src="unreal_insights.png" label="02 // UNREAL_INSIGHTS" />
+      <ImageViewport src="unreal_insights.png" label="02 // UNREAL_INSIGHTS" />
     </div>
     <!-- Image 3 (stacks on top of Image 2) -->
     <div
@@ -104,7 +104,7 @@
       class="absolute z-30 flex w-full items-center justify-center translate-x-4 translate-y-4 -rotate-1"
     >
       <!-- TODO: add that meme here -->
-      <ImageSpotlight
+      <ImageViewport
         src="unreal_code.jpg"
         aspect="square"
         label="03 // UNREAL ENGINE"
