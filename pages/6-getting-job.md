@@ -25,11 +25,8 @@
         :enter="{ scale: 1, opacity: 1 }"
         class="border-y border-r border-l-4 border-cyan-400 bg-zinc-950/40 p-3.5"
       >
-        <strong class="text-cyan-300">
-          1. Your FYP & Custom C++ Demos Are Your Golden Ticket:
-        </strong>
-        Studios care way more about a small custom renderer with clean GitHub
-        code than a drag-and-drop template game.
+        <strong class="text-cyan-300"> 1. Your FYP & Game Engines: </strong>
+        Studios care about niche technology that you have developed in depth.
       </div>
       <div
         v-click
@@ -38,9 +35,10 @@
         :enter="{ scale: 1, opacity: 1 }"
         class="border-y border-r border-l-4 border-teal-400 bg-zinc-950/40 p-3.5"
       >
-        <strong class="text-teal-300">2. Show Frame-Time Telemetry:</strong>
-        Include a README with RenderDoc captures and before/after GPU timings
-        (<span class="font-mono text-fuchsia-400">24.2ms → 8.1ms</span>).
+        <strong class="text-teal-300">2. Strong Fundamentals:</strong>
+        Not just your data structures and algorithms for the sake of knowing
+        them. More like the fundamentals to read an academic paper and be able
+        to somewhat understand and implement them.
       </div>
       <div
         v-click
@@ -49,21 +47,31 @@
         :enter="{ scale: 1, opacity: 1 }"
         class="border-y border-r border-l-4 border-fuchsia-500 bg-zinc-950/40 p-3.5"
       >
-        <strong class="text-fuchsia-300">3. Nail C++ & 3D Math Basics:</strong>
-        Dot/cross products, coordinate spaces, and memory ownership come up in
-        almost every interview.
+        <strong class="text-fuchsia-300">3. Expression:</strong>
+        Studios are competitive and artistic. Programming skills and knowledge
+        are a given. They want people who have stories, ambition, opinions and
+        skills.
       </div>
     </div>
   </div>
-  <div
-    v-motion
-    :initial="{ scale: 1.4, opacity: 0 }"
-    :enter="{ scale: 1, opacity: 1, transition: { duration: 700 } }"
-    class="col-span-5 h-[420px]"
-  >
-    <PdfScroller
-      :pages="['resume-1.png', 'resume-2.png']"
-      label="CV // SCROLLABLE_PREVIEW"
-    />
+  <div class="relative col-span-5 flex h-96 items-center justify-center">
+    <div
+      v-click="3"
+      v-motion
+      :initial="{ scale: 0.85, opacity: 0 }"
+      :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+      class="absolute flex w-full"
+    >
+      <ImageViewport src="main1.png" label="01 // Toon_Shaded_Smoke" />
+    </div>
   </div>
+  <ImageSpotlight
+    v-click="4"
+    v-motion
+    :initial="{ scale: 0.9, opacity: 0 }"
+    :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+    :srcs="['diffuse1.png', 'colormask1.png', 'smoke1.png', 'main1.png']"
+    fit="cover"
+    label="02 // TOON_SHADING_RENDER_PASSES"
+  />
 </div>

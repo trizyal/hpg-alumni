@@ -4,7 +4,11 @@ import { computed } from "vue"
 const props = defineProps({
   src: {
     type: String,
-    required: true,
+    default: "",
+  },
+  srcs: {
+    type: Array,
+    default: () => [],
   },
   label: {
     type: String,
@@ -27,11 +31,13 @@ const props = defineProps({
 const baseUrl = import.meta.env.BASE_URL || "/"
 const assetPath = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
 
-const resolvedSrc = computed(() =>
-  props.src.startsWith("http") || props.src.startsWith("/")
-    ? props.src
-    : `${assetPath}${props.src}`,
-)
+const resolvePath = (path) =>
+  path.startsWith("http") || path.startsWith("/") ? path : `${assetPath}${path}`
+
+const resolvedSrcs = computed(() => {
+  if (props.srcs.length > 0) return props.srcs.map(resolvePath)
+  return props.src ? [resolvePath(props.src)] : []
+})
 
 const wrapperClass = computed(() => {
   if (props.aspect === "square" || props.aspect === "portrait") {
@@ -80,9 +86,28 @@ const mediaFitClass = computed(() =>
     >
       <div
         :class="frameClass"
-        class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
+        class="relative overflow-hidden bg-transparent shadow-2xl shadow-fuchsia-950/50"
       >
-        <img :src="resolvedSrc" :alt="alt || label" :class="mediaFitClass" />
+        <div
+          v-if="resolvedSrcs.length > 1"
+          class="grid h-full w-full grid-cols-2 grid-rows-2 gap-2"
+        >
+          <img
+            v-for="(imgSrc, i) in resolvedSrcs"
+            :key="i"
+            :src="imgSrc"
+            :alt="alt || `${label} ${i + 1}`"
+            :class="mediaFitClass"
+            class="min-h-0 min-w-0 border border-fuchsia-500/50"
+          />
+        </div>
+
+        <img
+          v-else-if="resolvedSrcs.length === 1"
+          :src="resolvedSrcs[0]"
+          :alt="alt || label"
+          :class="mediaFitClass"
+        />
       </div>
 
       <div
