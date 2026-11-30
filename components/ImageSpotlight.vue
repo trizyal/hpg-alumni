@@ -33,14 +33,21 @@ const resolvedSrc = computed(() =>
     : `${assetPath}${props.src}`,
 )
 
+const wrapperClass = computed(() => {
+  if (props.aspect === "square" || props.aspect === "portrait") {
+    return "h-[90%] max-w-[90%]"
+  }
+  return "max-h-[90%] w-[72%] max-w-3xl"
+})
+
 const frameClass = computed(() => {
   if (props.aspect === "square") {
-    return "aspect-square h-[90%] w-auto max-w-[90%]"
+    return "min-h-0 flex-1 aspect-square max-w-full"
   }
   if (props.aspect === "portrait") {
-    return "w-auto h-[90%] max-w-[90%]"
+    return "min-h-0 flex-1 w-auto max-w-full"
   }
-  return "aspect-video w-[72%] max-w-3xl"
+  return "min-h-0 flex-1 aspect-video w-full"
 })
 
 const mediaFitClass = computed(() =>
@@ -52,7 +59,7 @@ const mediaFitClass = computed(() =>
 
 <template>
   <div
-    class="pointer-events-none fixed inset-0 z-20 flex items-center justify-center"
+    class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center"
   >
     <!-- Vignette across the rest of the slide -->
     <div
@@ -66,16 +73,21 @@ const mediaFitClass = computed(() =>
       "
     />
 
-    <!-- Centered spotlight frame -->
+    <!-- Centered spotlight wrapper (frame + label together) -->
     <div
-      :class="frameClass"
-      class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
+      :class="wrapperClass"
+      class="relative flex flex-col items-start gap-1.5"
     >
-      <img :src="resolvedSrc" :alt="alt || label" :class="mediaFitClass" />
+      <div
+        :class="frameClass"
+        class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
+      >
+        <img :src="resolvedSrc" :alt="alt || label" :class="mediaFitClass" />
+      </div>
 
       <div
         v-if="label"
-        class="absolute top-2.5 left-3 border border-cyan-400/50 bg-black/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase"
+        class="shrink-0 border border-cyan-400/80 bg-black/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase"
       >
         {{ label }}
       </div>

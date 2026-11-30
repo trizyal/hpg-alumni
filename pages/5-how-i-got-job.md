@@ -45,9 +45,9 @@
     </div>
     <div
       v-click="3"
-      class="stack-reveal pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+      class="stack-reveal pointer-events-none absolute inset-0 z-25 flex items-center justify-center"
     >
-      <div class="translate-x-3 translate-y-2 rotate-1">
+      <div class="translate-x-4 translate-y-2 rotate-1">
         <ImageViewport
           src="ubqr_car.jpg"
           aspect="landscape"
@@ -60,7 +60,7 @@
       v-click="4"
       class="stack-reveal pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
     >
-      <div class="translate-x-6 translate-y-4 -rotate-1">
+      <div class="translate-x-2 translate-y-4 -rotate-1">
         <ImageViewport
           src="game_republic.jpg"
           aspect="landscape"
@@ -73,7 +73,7 @@
       v-click="5"
       class="stack-reveal pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
     >
-      <div class="translate-x-50 translate-y-5 rotate-1">
+      <div class=" translate-y-0 rotate-1">
         <ImageViewport
           src="GR2025.jpg"
           aspect="landscape"
@@ -83,9 +83,9 @@
     </div>
     <div
       v-click="6"
-      class="stack-reveal pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
+      class="stack-reveal pointer-events-none absolute inset-0 z-45 flex items-center justify-center"
     >
-      <div class="translate-x-3 translate-y-5 rotate-1">
+      <div class="translate-x-8 translate-y-5 rotate-1">
         <ImageViewport
           src="GR2025-win.jpg"
           aspect="landscape"
@@ -95,7 +95,7 @@
     </div>
     <div
       v-click="7"
-      class="stack-reveal pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
+      class="stack-reveal pointer-events-none absolute inset-0 z-50 flex items-center justify-center"
     >
       <div
         v-motion

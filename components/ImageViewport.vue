@@ -32,7 +32,7 @@ const resolvedSrc = computed(() =>
 const aspectClass = computed(() => {
   if (props.aspect === "portrait") return "max-h-full max-w-full"
   if (props.aspect === "square") return "max-h-92 aspect-square max-w-full"
-  return "max-w-full max-h-92"
+  return "max-h-92 max-w-164"
 })
 </script>
 
