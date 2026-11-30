@@ -68,44 +68,86 @@
     </div>
   </div>
 </div>
-<div class="grid grid-cols-3 gap-4 text-center">
+<div class="grid grid-cols-3 gap-4 text-center text-xs">
   <div
     v-click
     v-motion
     :initial="{ scale: 0.6, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="border border-2 border-cyan-500/40 bg-cyan-950/40 p-4"
+    class="border-2 border-cyan-500/40 bg-cyan-950/40 p-4"
   >
-    <h3 class="mb-1 text-sm font-bold text-cyan-300">It is Cool</h3>
-    <p class="text-xs text-slate-200">
-      <span class="text-xl text-cyan-400"> &bull;</span>
-      Debugging lighting bugs while playing unreleased builds with your team.
-    </p>
+    <h3 class="mb-1 text-sm font-bold text-cyan-300">Cool</h3>
+    <!-- cool -->
+    <div class="space-y-1.5 text-slate-200">
+      <div>
+        <span class="text-cyan-400">&bull;</span>
+        Often bleeding edge while performance still being an important factor.
+      </div>
+      <div>
+        <span class="text-cyan-400">&bull;</span>
+        People you work with are people with
+        <span class="text-cyan-400">CREDITS</span>.
+      </div>
+      <div>
+        <span class="text-cyan-400">&bull;</span>
+        You make games for a living.
+      </div>
+      <div>
+        <span class="text-cyan-400">&bull;</span>
+        No Web Development.
+      </div>
+    </div>
   </div>
+
   <div
     v-click
     v-motion
     :initial="{ scale: 0.6, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="border border-2 border-purple-500/40 bg-purple-950/40 p-4"
+    class="border-2 border-purple-500/40 bg-purple-950/40 p-4"
   >
-    <h3 class="mb-1 text-sm font-bold text-purple-300">Gamers?</h3>
-    <p class="text-xs text-slate-200">
-      <span class="text-xl text-purple-400"> &bull;</span>
-      Daily chats about SIGGRAPH papers, GPU hardware quirks, and shader tricks.
-    </p>
+    <h3 class="mb-1 text-sm font-bold text-purple-300">Meritocratic</h3>
+    <!-- gamers -->
+    <div class="space-y-1.5 text-slate-200">
+      <div>
+        <span class="text-purple-400">&bull;</span>
+        Once you are hired, you are your own self.
+      </div>
+      <div>
+        <span class="text-purple-400">&bull;</span>
+        Everyone is eager to learn from everyone, as a result there is no social
+        heirarchy.
+      </div>
+      <div>
+        <span class="text-purple-400">&bull;</span>
+        As a Graphics Programmer, my opinion on GPU is taken into account very
+        seriously.
+      </div>
+    </div>
   </div>
+
   <div
     v-click
     v-motion
     :initial="{ scale: 0.6, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="border border-2 border-fuchsia-500/40 bg-fuchsia-950/40 p-4"
+    class="border-2 border-fuchsia-500/40 bg-fuchsia-950/40 p-4"
   >
-    <h3 class="mb-1 text-sm font-bold text-fuchsia-300">Artist Visions</h3>
-    <p class="text-xs text-slate-200">
-      <span class="text-xl text-fuchsia-400"> &bull;</span>
-      Watching players react online to visual effects you personally engineered.
-    </p>
+    <h3 class="mb-1 text-sm font-bold text-fuchsia-300">Artists</h3>
+    <!-- artists -->
+    <div class="space-y-1.5 text-slate-200">
+      <div>
+        <span class="text-fuchsia-400">&bull;</span>
+        You get artist friends.
+      </div>
+      <div>
+        <span class="text-fuchsia-400">&bull;</span>
+        They will ask you to do fun stuff.
+      </div>
+      <div>
+        <span class="text-fuchsia-400">&bull;</span>
+        They make you feel smart and useless at the same time.
+      </div>
+    </div>
   </div>
 </div>

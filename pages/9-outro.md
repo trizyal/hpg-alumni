@@ -24,10 +24,7 @@
   >
     Ask Me Anything!
   </h2>
-  <p class="mb-8 max-w-md text-sm text-slate-300">
-    Happy to review CVs, look at your FYP shaders, or chat about applying to
-    studio roles.
-  </p>
+  <p class="mb-8 max-w-md text-sm text-slate-300">Or reach out.</p>
   <div
     class="relative z-10 flex max-w-full flex-wrap gap-4 justify-center font-mono text-sm"
   >
