@@ -47,6 +47,6 @@
     :enter="{ scale: 1, opacity: 1, transition: { duration: 750 } }"
     class="col-span-5 h-80"
   >
-    <ShaderViewport scene-type="cornellbox" class="h-80" />
+    <ShaderViewport scene-type="cornell_box" class="h-80" />
   </div>
 </div>

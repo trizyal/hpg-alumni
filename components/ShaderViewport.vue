@@ -6,7 +6,7 @@ import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js"
 import { MTLLoader } from "three/examples/jsm/loaders/MTLLoader.js"
 
 const props = defineProps({
-  sceneType: { type: String, default: "cornellbox" },
+  sceneType: { type: String, default: "cornell_box" },
   initialMode: { type: String, default: "shaded" },
 })
 
@@ -192,7 +192,7 @@ const baseUrl = import.meta.env.BASE_URL || "/"
 const assetPath = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
 
 const buildScene = () => {
-  if (props.sceneType === "cornellbox") {
+  if (props.sceneType === "cornell_box") {
     const mtlLoader = new MTLLoader()
     mtlLoader.setPath(assetPath)
     mtlLoader.load("cornell_box.mtl", (materials) => {
@@ -297,7 +297,7 @@ onMounted(() => {
     frameId = requestAnimationFrame(animate)
     t += 0.03
 
-    if (props.sceneType !== "cornellbox") {
+    if (props.sceneType !== "cornell_box") {
       rootGroup.rotation.y += 0.004
     }
 

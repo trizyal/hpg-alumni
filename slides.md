@@ -56,7 +56,7 @@ class: bg-slate-950 text-slate-100 overflow-hidden
 fonts:
   sans: "Space Grotesk"
   mono: "JetBrains Mono"
-src: ./pages/5-making-games.md
+src: ./pages/5-how-i-got-job.md
 ---
 
 ---

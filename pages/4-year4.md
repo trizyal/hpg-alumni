@@ -13,7 +13,7 @@
       style="view-transition-name: section-tag"
       class="mb-1 font-mono text-xs text-fuchsia-400"
     >
-      &#10022; 04 // FINAL_YEAR
+      &#10022; 04 // SYSTEM_GROWTH
     </div>
     <h2 class="text-3xl font-bold">
       Rendering &

@@ -28,16 +28,29 @@
     Happy to review CVs, look at your FYP shaders, or chat about applying to
     studio roles.
   </p>
-  <div class="relative z-10 flex gap-4 font-mono text-sm">
+  <div
+    class="relative z-10 flex max-w-full flex-wrap gap-4 justify-center font-mono text-sm"
+  >
     <div
-      class="rounded-xl border border-cyan-400/50 bg-black/80 px-5 py-3 transition hover:shadow-[0_0_20px_rgba(0,240,255,0.3)]"
+      class="border border-cyan-400/50 bg-black/80 px-5 py-3 break-all transition hover:shadow-[0_0_20px_rgba(0,240,255,0.3)]"
     >
-      GitHub: <span class="text-cyan-400">github.com/yourhandle</span>
+      EMail: <span class="text-cyan-400">tejaswarizyal4@gmail.com</span>
     </div>
     <div
-      class="rounded-xl border border-fuchsia-400/50 bg-black/80 px-5 py-3 transition hover:shadow-[0_0_20px_rgba(255,42,133,0.3)]"
+      class="border border-cyan-400/50 bg-black/80 px-5 py-3 break-all transition hover:shadow-[0_0_20px_rgba(0,240,255,0.3)]"
     >
-      LinkedIn: <span class="text-fuchsia-400">/in/yourname</span>
+      EMail: <span class="text-cyan-400">t.rizyal@redkitegames.co.uk</span>
+    </div>
+    <div
+      class="border border-fuchsia-400/50 bg-black/80 px-5 py-3 transition hover:shadow-[0_0_20px_rgba(255,42,133,0.3)]"
+    >
+      LinkedIn: <span class="text-fuchsia-400">/in/trizyal</span>
+    </div>
+    <div
+      class="border border-fuchsia-400/50 bg-black/80 px-5 py-3 transition hover:shadow-[0_0_20px_rgba(255,42,133,0.3)]"
+    >
+      This Presentation:
+      <span class="text-fuchsia-400">hpg-alumni.hestiagraphics.com</span>
     </div>
   </div>
 </div>

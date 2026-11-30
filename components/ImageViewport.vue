@@ -30,9 +30,9 @@ const resolvedSrc = computed(() =>
 )
 
 const aspectClass = computed(() => {
-  if (props.aspect === "portrait") return "max-h-[100%] max-w-[100%]"
-  if (props.aspect === "square") return "max-h-[22rem] aspect-square w-auto"
-  return "w-full h-auto"
+  if (props.aspect === "portrait") return "max-h-full max-w-full"
+  if (props.aspect === "square") return "max-h-92 aspect-square max-w-full"
+  return "max-w-full max-h-92"
 })
 </script>
 
@@ -40,7 +40,7 @@ const aspectClass = computed(() => {
   <div class="inline-flex flex-col items-start gap-1.5">
     <div
       :class="aspectClass"
-      class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-[#07070D] shadow-2xl shadow-fuchsia-950/50"
+      class="relative overflow-hidden border-2 border-fuchsia-500/50 bg-black shadow-2xl shadow-fuchsia-950/50"
     >
       <img
         :src="resolvedSrc"

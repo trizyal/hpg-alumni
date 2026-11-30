@@ -8,13 +8,13 @@
       style="view-transition-name: section-tag"
       class="mb-1 font-mono text-xs text-cyan-400"
     >
-      &#10022; 06 // ACCESS_GRANTED
+      &#10022; 06 // SYSTEM_HINTS
     </div>
     <h2 class="mb-4 text-3xl font-bold">
-      Turning This Course Into a
+      My
       <span
         class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent"
-        >Studio Offer</span
+        >Recommendations</span
       >
     </h2>
     <div class="space-y-2.5 text-xs">
