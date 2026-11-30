@@ -24,12 +24,10 @@
   v-motion
   :initial="{ scale: 0.8, opacity: 0 }"
   :enter="{ scale: 1, opacity: 1 }"
-  class="mb-5 border border-fuchsia-500/30 bg-black/90 p-3 font-mono text-[10px]"
+  class="mb-8 border-2 border-fuchsia-500/30 bg-zinc-950/40 p-3 font-mono text-[10px]"
 >
   <div class="mb-1.5 flex justify-between text-slate-400">
-    <span class="text-cyan-400"
-      >FRAME GPU: Graphics_Thread // BUILD_DEVELOPMENT</span
-    >
+    <span class="text-cyan-400">FRAME GPU: GRAPHICS // BUILD_DEVELOPMENT</span>
     <span class="text-fuchsia-400">12.3 ms (81 FPS)</span>
   </div>
   <div class="flex h-4 gap-1 overflow-hidden">
@@ -76,10 +74,11 @@
     v-motion
     :initial="{ scale: 0.6, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="border border-cyan-500/40 bg-cyan-950/40 p-4"
+    class="border border-2 border-cyan-500/40 bg-cyan-950/40 p-4"
   >
-    <h3 class="mb-1 text-sm font-bold text-cyan-300">Playtests Are Work</h3>
+    <h3 class="mb-1 text-sm font-bold text-cyan-300">It is Cool</h3>
     <p class="text-xs text-slate-200">
+      <span class="text-xl text-cyan-400"> &bull;</span>
       Debugging lighting bugs while playing unreleased builds with your team.
     </p>
   </div>
@@ -88,10 +87,11 @@
     v-motion
     :initial="{ scale: 0.6, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="border border-purple-500/40 bg-purple-950/40 p-4"
+    class="border border-2 border-purple-500/40 bg-purple-950/40 p-4"
   >
-    <h3 class="mb-1 text-sm font-bold text-purple-300">Surrounded by Nerds</h3>
+    <h3 class="mb-1 text-sm font-bold text-purple-300">Gamers?</h3>
     <p class="text-xs text-slate-200">
+      <span class="text-xl text-purple-400"> &bull;</span>
       Daily chats about SIGGRAPH papers, GPU hardware quirks, and shader tricks.
     </p>
   </div>
@@ -100,10 +100,11 @@
     v-motion
     :initial="{ scale: 0.6, opacity: 0 }"
     :enter="{ scale: 1, opacity: 1 }"
-    class="border border-fuchsia-500/40 bg-fuchsia-950/40 p-4"
+    class="border border-2 border-fuchsia-500/40 bg-fuchsia-950/40 p-4"
   >
-    <h3 class="mb-1 text-sm font-bold text-fuchsia-300">Seeing Credits Roll</h3>
+    <h3 class="mb-1 text-sm font-bold text-fuchsia-300">Artist Visions</h3>
     <p class="text-xs text-slate-200">
+      <span class="text-xl text-fuchsia-400"> &bull;</span>
       Watching players react online to visual effects you personally engineered.
     </p>
   </div>
