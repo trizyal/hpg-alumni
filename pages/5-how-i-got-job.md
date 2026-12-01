@@ -1,158 +1,135 @@
-<!-- SLIDE 5: How I got a Job -->
-<div class="flex h-full w-full flex-col justify-between">
-  <div
-    class="pointer-events-none fixed inset-3 z-30 border-2 border-fuchsia-500/30"
-  />
+---
+layout: cyber-base
+tag: "05 // SYSTEM_OPPORTUNITY"
+tagColor: teal
+class: "flex flex-col justify-between"
+---
 
-  <div class="mb-2">
-    <div
-      style="view-transition-name: section-tag"
-      class="mb-1 font-mono text-xs text-teal-400"
-    >
-      &#10022; 05 // SYSTEM_OPPORTUNITY
-    </div>
-    <h2 class="text-3xl font-bold">
-      How I got a Job in the
-      <span
-        class="bg-gradient-to-r from-teal-300 via-cyan-400 to-fuchsia-400 bg-clip-text text-transparent"
-        >Games Industry</span
-      >
-    </h2>
-  </div>
+<script setup lang="ts">
+  const stack = [
+    {
+      click: 1,
+      z: 10,
+      pose: "-rotate-2",
+      src: "ubqr.png",
+      aspect: "square",
+      label: "01 // UBQR",
+    },
+    {
+      click: 2,
+      z: 20,
+      pose: "translate-x-3 translate-y-2 rotate-1",
+      src: "axiom_swerve.png",
+      aspect: "square",
+      label: "02 // AXIOM_SWERVE",
+    },
+    {
+      click: 3,
+      z: 25,
+      pose: "translate-x-4 translate-y-2 rotate-1",
+      src: "ubqr_car.jpg",
+      aspect: "landscape",
+      label: "03 // AXIOM_SWERVE_GRAPHICS",
+    },
+    {
+      click: 4,
+      z: 30,
+      pose: "translate-x-2 translate-y-4 -rotate-1",
+      src: "game_republic.jpg",
+      aspect: "landscape",
+      label: "04 // GAME_REPUBLIC",
+    },
+    {
+      click: 5,
+      z: 40,
+      pose: "rotate-1",
+      src: "GR2025.jpg",
+      aspect: "landscape",
+      label: "05 // STUDENT_SHOWCASE_2025",
+    },
+    {
+      click: 6,
+      z: 45,
+      pose: "translate-x-8 translate-y-5 rotate-1",
+      src: "GR2025-win.jpg",
+      aspect: "landscape",
+      label: "05 // UBQR_WINS",
+    },
+  ]
 
-  <div class="relative flex h-[68vh] w-full items-center justify-center">
-    <!-- 01: Square -->
+  const timeline = [
+    {
+      step: "Game Republic",
+      date: "17 June",
+      pill: "border-cyan-400/50 bg-cyan-500/20 text-cyan-300",
+      text: "text-cyan-300",
+    },
+    {
+      step: "Interview",
+      date: "19 June",
+      pill: "border-teal-400/50 bg-teal-500/20 text-teal-300",
+      text: "text-teal-400",
+    },
+    {
+      step: "Confirmation",
+      date: "24 June",
+      pill: "border-fuchsia-400/50 bg-fuchsia-500/20 text-fuchsia-300",
+      text: "text-fuchsia-400",
+    },
+    {
+      step: "Studio Visit",
+      date: "1 July",
+      pill: "border-purple-400/50 bg-purple-500/20 text-purple-300",
+      text: "text-purple-400",
+    },
+    {
+      step: "Contract",
+      date: "9 July",
+      pill: "border-cyan-400/50 bg-cyan-500/20 text-cyan-300",
+      text: "text-cyan-400",
+    },
+    {
+      step: "Graduation",
+      date: "17 July",
+      pill: "border-teal-400/50 bg-teal-500/20 text-teal-300",
+      text: "text-teal-400",
+    },
+    {
+      step: "Job Start",
+      date: "21 July",
+      pill: "border-fuchsia-400/50 bg-fuchsia-500/20 text-fuchsia-300",
+      text: "text-fuchsia-400",
+    },
+  ]
+</script>
+
+<h2 class="mb-2 text-3xl font-bold">
+  How I got a Job in the <span class="cyber-grad-alt">Games Industry</span>
+</h2>
+
+<div class="relative flex h-[68vh] w-full items-center justify-center">
+  <StackItem
+    v-for="item in stack"
+    :key="item.label"
+    v-click="item.click"
+    :z="item.z"
+    :pose="item.pose"
+  >
+    <ImageViewport :src="item.src" :aspect="item.aspect" :label="item.label" />
+  </StackItem>
+
+  <StackItem v-click="7" :z="50">
     <div
-      v-click="1"
-      class="stack-reveal pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
-    >
-      <div class="-rotate-2">
-        <ImageViewport src="ubqr.png" aspect="square" label="01 // UBQR" />
-      </div>
-    </div>
-    <!-- 02: Square -->
-    <div
-      v-click="2"
-      class="stack-reveal pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
-    >
-      <div class="translate-x-3 translate-y-2 rotate-1">
-        <ImageViewport
-          src="axiom_swerve.png"
-          aspect="square"
-          label="02 // AXIOM_SWERVE"
-        />
-      </div>
-    </div>
-    <div
-      v-click="3"
-      class="stack-reveal pointer-events-none absolute inset-0 z-25 flex items-center justify-center"
-    >
-      <div class="translate-x-4 translate-y-2 rotate-1">
-        <ImageViewport
-          src="ubqr_car.jpg"
-          aspect="landscape"
-          label="03 // AXIOM_SWERVE_GRAPHICS"
-        />
-      </div>
-    </div>
-    <!-- 03: Landscape -->
-    <div
-      v-click="4"
-      class="stack-reveal pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
-    >
-      <div class="translate-x-2 translate-y-4 -rotate-1">
-        <ImageViewport
-          src="game_republic.jpg"
-          aspect="landscape"
-          label="04 // GAME_REPUBLIC"
-        />
-      </div>
-    </div>
-    <!-- 04: Landscape -->
-    <div
-      v-click="5"
-      class="stack-reveal pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
-    >
-      <div class=" translate-y-0 rotate-1">
-        <ImageViewport
-          src="GR2025.jpg"
-          aspect="landscape"
-          label="05 // STUDENT_SHOWCASE_2025"
-        />
-      </div>
-    </div>
-    <div
-      v-click="6"
-      class="stack-reveal pointer-events-none absolute inset-0 z-45 flex items-center justify-center"
-    >
-      <div class="translate-x-8 translate-y-5 rotate-1">
-        <ImageViewport
-          src="GR2025-win.jpg"
-          aspect="landscape"
-          label="05 // UBQR_WINS"
-        />
-      </div>
-    </div>
-    <div
-      v-click="7"
-      class="stack-reveal pointer-events-none absolute inset-0 z-50 flex items-center justify-center"
+      class="mb-5 flex items-center justify-between gap-4 border-2 border-fuchsia-500/50 bg-zinc-950/90 p-3 font-mono text-xs"
     >
       <div
-        v-motion
-        :initial="{ scaleX: 0.3, opacity: 0 }"
-        :enter="{ scaleX: 1, opacity: 1, transition: { duration: 600 } }"
-        class="mb-5 flex items-center justify-between border-2 gap-4 border-fuchsia-500/50 bg-zinc-950/90 p-3 font-mono text-xs"
+        v-for="t in timeline"
+        :key="t.step"
+        class="flex flex-col items-center gap-2"
       >
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-cyan-400/50 bg-cyan-500/20 px-2 py-1 text-cyan-300"
-            >Game Republic</span
-          >
-          <span class="text-cyan-300">17 June</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-teal-400/50 bg-teal-500/20 px-2 py-1 text-teal-300"
-            >Interview</span
-          >
-          <span class="text-teal-400">19 June</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-fuchsia-400/50 bg-fuchsia-500/20 px-2 py-1 text-fuchsia-300"
-            >Confirmation</span
-          >
-          <span class="text-fuchsia-400">24 June</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-purple-400/50 bg-purple-500/20 px-2 py-1 text-purple-300"
-            >Studio Visit</span
-          >
-          <span class="text-purple-400">1 July</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-cyan-400/50 bg-cyan-500/20 px-2 py-1 text-cyan-300"
-            >Contract</span
-          >
-          <span class="text-cyan-400">9 July</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-teal-400/50 bg-teal-500/20 px-2 py-1 text-teal-300"
-            >Graduation</span
-          >
-          <span class="text-teal-400">17 July</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <span
-            class="border border-fuchsia-400/50 bg-fuchsia-500/20 px-2 py-1 text-fuchsia-300"
-            >Job Start</span
-          >
-          <span class="text-fuchsia-400">21 July</span>
-        </div>
+        <span class="cyber-pill" :class="t.pill">{{ t.step }}</span>
+        <span :class="t.text">{{ t.date }}</span>
       </div>
     </div>
-  </div>
+  </StackItem>
 </div>
