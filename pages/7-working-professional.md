@@ -151,3 +151,13 @@
     </div>
   </div>
 </div>
+
+<ImageSpotlight
+  v-click="4"
+  v-motion
+  :initial="{ scale: 0.9, opacity: 0 }"
+  :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+  src="unreal_load.jpg"
+  aspect="portrait"
+  label="01 // UNREAL_LOADTIME"
+/>

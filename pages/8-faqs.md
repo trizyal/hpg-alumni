@@ -105,3 +105,48 @@
     </div>
   </div>
 </div>
+<ImageSpotlight
+  v-click="4"
+  v-motion
+  :initial="{ scale: 0.9, opacity: 0 }"
+  :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+  src="dlss5.jpg"
+  aspect="landscape"
+  label="01 // DLSS5_REAL"
+/>
+<ImageSpotlight
+  v-click="5"
+  v-motion
+  :initial="{ scale: 0.9, opacity: 0 }"
+  :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+  src="dlss5meme1.png"
+  aspect="landscape"
+  label="02 // DLSS5_NOT_REAL"
+/>
+<ImageSpotlight
+  v-click="6"
+  v-motion
+  :initial="{ scale: 0.9, opacity: 0 }"
+  :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+  src="dlss5meme2.jpg"
+  aspect="landscape"
+  label="02 // DLSS5_NOT_REAL"
+/>
+<ImageSpotlight
+  v-click="7"
+  v-motion
+  :initial="{ scale: 0.9, opacity: 0 }"
+  :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+  src="minecraft.png"
+  aspect="landscape"
+  label="02 // MINECRAFT"
+/>
+<ImageSpotlight
+  v-click="8"
+  v-motion
+  :initial="{ scale: 0.9, opacity: 0 }"
+  :enter="{ scale: 1, opacity: 1, transition: { duration: 350 } }"
+  src="minecraftdlss5.png"
+  aspect="landscape"
+  label="02 // NIGHTMARE_MINECRAFT"
+/>

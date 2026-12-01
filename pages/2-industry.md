@@ -111,7 +111,7 @@
       />
     </div>
   </div>
-    <ImageSpotlight
+  <ImageSpotlight
     v-click="4"
     v-motion
     :initial="{ scale: 0.9, opacity: 0 }"
@@ -120,5 +120,4 @@
     aspect="portrait"
     label="04 // RENDERER_OF_WORLDS"
   />
-
 </div>
